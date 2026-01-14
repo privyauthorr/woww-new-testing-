@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lily of the Valley Romance Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f9f0ff 0%, #e6f7ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(128, 0, 128, 0.15);
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #5a189a;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: floatText 3s ease-in-out infinite;
+            line-height: 1.2;
+        }
+        
+        .question {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            padding: 0 10px;
+            font-weight: 600;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            position: relative;
+            min-height: 300px;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.6rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+            width: 200px;
+            max-width: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .btn-yes:hover, .btn-yes:active {
+            transform: scale(1.08);
+            box-shadow: 0 12px 25px rgba(255, 107, 157, 0.4);
+            background: linear-gradient(135deg, #ff8fab, #ff6b9d);
+        }
+        
+        .btn-no {
+            background: linear-gradient(135deg, #a7c957, #6a994e);
+            color: white;
+            position: absolute;
+            z-index: 5;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .btn-no.avoiding {
+            animation: shake 0.5s ease;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .btn:hover::after, .btn:active::after {
+            transform: translateX(0);
+        }
+        
+        .flowers-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(90, 24, 154, 0.25);
+            opacity: 0.7;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .flower:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 1.6rem;
+        }
+        
+        .flower:nth-child(2) {
+            top: 15%;
+            right: 8%;
+            animation-delay: 1s;
+            font-size: 2.2rem;
+        }
+        
+        .flower:nth-child(3) {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 2s;
+            font-size: 1.8rem;
+        }
+        
+        .flower:nth-child(4) {
+            bottom: 15%;
+            right: 7%;
+            animation-delay: 3s;
+            font-size: 2rem;
+        }
+        
+        .flower:nth-child(5) {
+            top: 25%;
+            left: 15%;
+            animation-delay: 4s;
+            font-size: 1.7rem;
+        }
+        
+        .flower:nth-child(6) {
+            top: 40%;
+            right: 12%;
+            animation-delay: 5s;
+            font-size: 2.4rem;
+        }
+        
+        .message {
+            margin-top: 25px;
+            font-size: 1.6rem;
+            color: #5a189a;
+            min-height: 60px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding: 0 10px;
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+        
+        /* Cat celebration styles - SIMPLIFIED */
+        .cat-celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+        
+        .cat-celebration.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .cat-gif-container {
+            width: 300px;
+            height: 300px;
+            max-width: 85%;
+            max-height: 40vh;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            border: 5px solid #ff8fab;
+        }
+        
+        .cat-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .final-message {
+            font-size: 2.2rem;
+            color: #5a189a;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-weight: bold;
+            padding: 0 20px;
+            max-width: 600px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes floatText {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-8px);
+            }
+            75% {
+                transform: translateX(8px);
+            }
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(1.5);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+            padding: 0 10px;
+        }
+        
+        .safe-zone {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            z-index: 8;
+            pointer-events: none;
+        }
+        
+        /* Mobile-specific optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .question {
+                font-size: 1.6rem;
+                margin-bottom: 35px;
+            }
+            
+            .btn {
+                padding: 16px 35px;
+                font-size: 1.4rem;
+                width: 180px;
+            }
+            
+            .buttons-container {
+                min-height: 320px;
+                gap: 25px;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .cat-gif-container {
+                width: 250px;
+                height: 250px;
+                margin-bottom: 20px;
+            }
+            
+            .final-message {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.4rem;
+            }
+            
+            .btn {
+                padding: 14px 30px;
+                font-size: 1.3rem;
+                width: 160px;
+            }
+            
+            .buttons-container {
+                min-height: 350px;
+            }
+            
+            .instructions {
+                font-size: 0.85rem;
+            }
+            
+            .cat-gif-container {
+                width: 220px;
+                height: 220px;
+                margin-bottom: 15px;
+            }
+            
+            .final-message {
+                font-size: 1.5rem;
+                padding: 0 15px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .buttons-container {
+                flex-direction: row;
+                min-height: 150px;
+            }
+            
+            .btn {
+                position: relative;
+                width: 180px;
+            }
+            
+            .btn-no {
+                position: absolute;
+            }
+            
+            .cat-gif-container {
+                width: 320px;
+                height: 320px;
+            }
+        }
+        
+        /* Prevent text selection on buttons */
+        .btn {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="flowers-container">
+        <div class="flower">🌸</div>
+        <div class="flower">💮</div>
+        <div class="flower">🌸</div>
+        <div class="flower">💮</div>
+        <div class="flower">🌸</div>
+        <div class="flower">💮</div>
+    </div>
+    
+    <div class="container">
+        <h1>Lily of the Valley Romance Test</h1>
+        
+        <div class="question">"Hi, pwede ba kitang ligawan?"</div>
+        
+        <div class="buttons-container">
+            <!-- Safe zone to protect Yes button from overlapping -->
+            <div class="safe-zone" id="safeZone"></div>
+            
+            <button class="btn btn-yes" id="yesBtn">
+                <i class="fas fa-heart"></i> Yes
+            </button>
+            <button class="btn btn-no" id="noBtn">
+                <i class="fas fa-times"></i> No
+            </button>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="instructions">
+            Try to click the "No" button if you can! It will cleverly avoid your touch.
+        </div>
+    </div>
+    
+    <!-- SIMPLIFIED Cat Celebration Overlay -->
+    <div class="cat-celebration" id="catCelebration">
+        <div class="cat-gif-container">
+            <!-- YOUR CUSTOM GIF HERE -->
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExenB3dzFpNDI4ZGFhNzBmM21icWE2OGJtcHR1cGpxdHM5M2FsenFxMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/YfSKB039u1zspUoaJp/giphy.gif" alt="Celebrating Cat" class="cat-gif">
+        </div>
+        <div class="final-message" id="finalMessage"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            const flowersContainer = document.querySelector('.flowers-container');
+            const catCelebration = document.getElementById('catCelebration');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            // Array of romantic messages for the "Yes" button
+            const romanticMessages = [
+                "Yay! You made me the happiest person! 💖",
+                "My heart is blooming like Lily of the Valley! 🌸",
+                "This is the best day of my life! 💕",
+                "I promise to cherish you always! 💐",
+                "My love for you grows like spring flowers! 🌺"
+            ];
+            
+            // Final special message
+            const specialMessage = "Ay oo nga liniligawan na nga pala kita, oops! 😉💘";
+            
+            // Button positions tracking
+            let safeZone = {
+                x: 0,
+                y: 0,
+                width: 0,
+                height: 0
+            };
+            
+            // Initialize button positions
+            function initializeButtons() {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+                
+                // Set safe zone around Yes button (with padding)
+                safeZone = {
+                    x: yesBtnRect.left - containerRect.left - 30,
+                    y: yesBtnRect.top - containerRect.top - 30,
+                    width: yesBtnRect.width + 60,
+                    height: yesBtnRect.height + 60
+                };
+                
+                // Position No button randomly but NOT in the safe zone
+                positionNoButton();
+            }
+            
+            // Position No button safely away from Yes button
+            function positionNoButton() {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const btnWidth = noBtn.offsetWidth;
+                const btnHeight = noBtn.offsetHeight;
+                
+                let attempts = 0;
+                let validPosition = false;
+                let newX, newY;
+                
+                // Try to find a position that doesn't overlap with safe zone
+                while (!validPosition && attempts < 50) {
+                    // Calculate max possible positions
+                    const maxX = containerRect.width - btnWidth;
+                    const maxY = containerRect.height - btnHeight;
+                    
+                    // Generate random position
+                    newX = Math.random() * maxX;
+                    newY = Math.random() * maxY;
+                    
+                    // Check if this position overlaps with safe zone
+                    const overlaps = (
+                        newX < safeZone.x + safeZone.width &&
+                        newX + btnWidth > safeZone.x &&
+                        newY < safeZone.y + safeZone.height &&
+                        newY + btnHeight > safeZone.y
+                    );
+                    
+                    // Also ensure it's not too close to the Yes button
+                    const distanceFromYes = Math.sqrt(
+                        Math.pow(newX - safeZone.x, 2) + 
+                        Math.pow(newY - safeZone.y, 2)
+                    );
+                    
+                    const minDistance = Math.max(btnWidth, btnHeight) * 1.5;
+                    
+                    if (!overlaps && distanceFromYes > minDistance) {
+                        validPosition = true;
+                    }
+                    
+                    attempts++;
+                }
+                
+                // Apply the position
+                noBtn.style.left = `${newX}px`;
+                noBtn.style.top = `${newY}px`;
+                
+                return validPosition;
+            }
+            
+            // Function to create floating hearts
+            function createHearts(count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '❤️';
+                        
+                        // Random position at the bottom
+                        const startX = Math.random() * window.innerWidth;
+                        heart.style.left = `${startX}px`;
+                        heart.style.top = `${window.innerHeight + 10}px`;
+                        
+                        document.body.appendChild(heart);
+                        
+                        // Animate the heart
+                        const duration = Math.random() * 3 + 2;
+                        heart.style.animation = `heartFloat ${duration}s ease-in forwards`;
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            heart.remove();
+                        }, duration * 1000);
+                    }, i * 300);
+                }
+            }
+            
+            // Function to create more flowers
+            function createFlowers(count) {
+                for (let i = 0; i < count; i++) {
+                    const flower = document.createElement('div');
+                    flower.classList.add('flower');
+                    flower.innerHTML = Math.random() > 0.5 ? '🌸' : '💮';
+                    
+                    // Random position
+                    const left = Math.random() * 100;
+                    const top = Math.random() * 100;
+                    flower.style.left = `${left}%`;
+                    flower.style.top = `${top}%`;
+                    
+                    // Random size
+                    const size = Math.random() * 1.5 + 1;
+                    flower.style.fontSize = `${size}rem`;
+                    
+                    // Random animation delay
+                    const delay = Math.random() * 5;
+                    flower.style.animationDelay = `${delay}s`;
+                    
+                    flowersContainer.appendChild(flower);
+                }
+            }
+            
+            // Handle "Yes" button click
+            yesBtn.addEventListener('click', function() {
+                // Get random romantic message
+                const randomMessage = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
+                message.textContent = randomMessage;
+                message.classList.add('show');
+                
+                // Create floating hearts
+                createHearts(12);
+                
+                // Create more flowers
+                createFlowers(8);
+                
+                // Change background to more romantic color
+                document.body.style.background = "linear-gradient(135deg, #ffd6e7 0%, #c8e7ff 100%)";
+                
+                // Make "No" button disappear
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+                
+                // Make "Yes" button bigger and more prominent
+                yesBtn.style.transform = 'scale(1.15)';
+                yesBtn.style.fontSize = '1.8rem';
+                yesBtn.style.padding = '20px 50px';
+                yesBtn.style.background = 'linear-gradient(135deg, #ff2e63, #ff8fab)';
+                yesBtn.style.boxShadow = '0 15px 30px rgba(255, 46, 99, 0.4)';
+                
+                // Show the cat celebration after a short delay
+                setTimeout(showCatCelebration, 1500);
+            });
+            
+            // Show the cat celebration with the special message
+            function showCatCelebration() {
+                // Set the final special message
+                finalMessage.textContent = specialMessage;
+                
+                // Show the celebration overlay
+                catCelebration.classList.add('active');
+                
+                // Add more hearts around the cat celebration
+                createHearts(10);
+                
+                // Add more hearts after a delay
+                setTimeout(() => createHearts(5), 1000);
+                setTimeout(() => createHearts(5), 2000);
+            }
+            
+            // Handle "No" button interactions
+            function handleNoButtonInteraction(event) {
+                // Prevent default to avoid any unwanted behavior
+                if (event.type === 'touchstart') {
+                    event.preventDefault();
+                }
+                
+                // Add shaking animation
+                noBtn.classList.add('avoiding');
+                
+                // Move the button to a new safe position
+                const moved = positionNoButton();
+                
+                // If we couldn't find a safe position, hide the button temporarily
+                if (!moved) {
+                    noBtn.style.opacity = '0.5';
+                    setTimeout(() => {
+                        noBtn.style.opacity = '1';
+                        positionNoButton();
+                    }, 500);
+                }
+                
+                // Remove shaking class after animation completes
+                setTimeout(() => {
+                    noBtn.classList.remove('avoiding');
+                }, 500);
+            }
+            
+            // Add event listeners for the No button
+            noBtn.addEventListener('mouseover', handleNoButtonInteraction);
+            noBtn.addEventListener('touchstart', handleNoButtonInteraction);
+            
+            // Also trigger movement when cursor gets close (for desktop)
+            document.addEventListener('mousemove', function(e) {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const noBtnRect = noBtn.getBoundingClientRect();
+                
+                // Calculate cursor position relative to the No button
+                const cursorX = e.clientX - containerRect.left;
+                const cursorY = e.clientY - containerRect.top;
+                const btnCenterX = parseFloat(noBtn.style.left) + noBtnRect.width / 2;
+                const btnCenterY = parseFloat(noBtn.style.top) + noBtnRect.height / 2;
+                
+                // Calculate distance from cursor to button center
+                const distance = Math.sqrt(
+                    Math.pow(cursorX - btnCenterX, 2) + 
+                    Math.pow(cursorY - btnCenterY, 2)
+                );
+                
+                // If cursor is getting close (within 80px), move the button
+                if (distance < 80 && distance > 10) {
+                    handleNoButtonInteraction(e);
+                }
+            });
+            
+            // Initialize buttons on load and on resize
+            window.addEventListener('load', initializeButtons);
+            window.addEventListener('resize', initializeButtons);
+            
+            // Initial creation of some flowers
+            createFlowers(6);
+            
+            // Note: The GIF URL you provided (https://tenor.com/vLxO40FvJ6G.gif) might need to be converted
+            // to a direct GIF URL. If it doesn't load, you might need to:
+            // 1. Upload it to a service like Imgur or Giphy
+            // 2. Get the direct .gif URL
+            // 3. Replace the src in the <img> tag above
+        });
+    </script>
+</body>
+</html>
